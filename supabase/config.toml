@@ -1,0 +1,4 @@
+project_id = "prompt-golf"
+
+[functions.verify-prompt]
+verify_jwt = false

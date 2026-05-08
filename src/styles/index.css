@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    background:
+      radial-gradient(circle at 20% -10%, rgba(123, 201, 111, 0.08), transparent 50%),
+      radial-gradient(circle at 100% 100%, rgba(34, 197, 94, 0.05), transparent 60%),
+      #0a0a0a;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(123, 201, 111, 0.35);
+    color: #f5f5f4;
+  }
+}
+
+@layer components {
+  .terminal-card {
+    @apply rounded-lg border border-graphite bg-slate/80 backdrop-blur-sm;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-graphite bg-graphite/60 px-3 py-1 text-xs uppercase tracking-widest text-muted;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-graphite bg-graphite px-4 py-2 text-sm font-medium text-bone transition-all hover:border-fairway/60 hover:text-fairway disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-graphite disabled:hover:text-bone;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-fairway/60 bg-fairway/15 px-4 py-2 text-sm font-semibold uppercase tracking-wider text-fairway transition-all hover:bg-fairway/25 hover:shadow-fairway-glow disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-fairway/15 disabled:hover:shadow-none;
+  }
+
+  .input-shell {
+    @apply rounded-md border border-graphite bg-ink/80 transition-colors focus-within:border-fairway/60 focus-within:shadow-fairway-glow;
+  }
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a2a2a;
+}
